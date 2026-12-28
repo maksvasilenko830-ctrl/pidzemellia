@@ -13,6 +13,8 @@ function bglHash(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|
 function bglIndex(map){for(const k in map){BGL.cfg[k]=map[k];BGL.has[k]=1;if(BGL.wrapOne)BGL.wrapOne(k)}}
 function bglRegister(k,b64,cfg){BGL.b64[k]=b64;if(cfg)BGL.cfg[k]=cfg;BGL.has[k]=1;BGL.loading[k]=0;if(BGL.wrapOne)BGL.wrapOne(k);if(BGL.want&&BGL.want[k])bglEnsure(k)}
 function bglLoad(k){if(BGL.b64[k]||BGL.loading[k]||!BGL.has[k])return;BGL.loading[k]=1;(BGL.want||(BGL.want={}))[k]=1;
+  if(typeof BGL_CFG!=='undefined'&&k in BGL_CFG){const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
+    fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,BGL_CFG[k])).catch(e=>{console.warn('model '+k+' not loaded',e);fail()});return}
   const s=document.createElement('script');s.src='js/bg_'+k+'.js';s.async=true;s.onerror=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};document.head.appendChild(s)}
 function bglSeed(k){let s=0x9e3779b9^(k.split('').reduce((a,c)=>a*31+c.charCodeAt(0)|0,7));return ()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 function bglEnsure(k){if(BGL.ready[k]||BGL.parsing[k]||!THREE.GLTFLoader)return;if(!BGL.b64[k]){bglLoad(k);return}BGL.parsing[k]=1;

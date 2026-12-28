@@ -1,3 +1,0 @@
-/* asSmith: sculpted model, loaded on demand (needs bossform.js); the model is assets/glb/asSmith.glb */
-(()=>{const k="asSmith",cfg={"n":48,"sig":779159295,"hide":[2,3,4,5,7,8,9,10,11,13,14,16,17,19,20,22,23,25,26,27,29,31,32,34,36,37,38,39,40,41,42,43,44,45,46,47],"z":{"off":[],"col":0.9,"em":0.35}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]="load";const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==="function")P.forEach(glbUnmask)};
-  fetch("assets/glb/"+k+".glb").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn("model "+k+" not loaded",e);fail()})})();

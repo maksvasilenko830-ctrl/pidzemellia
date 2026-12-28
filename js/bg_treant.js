@@ -1,4 +1,0 @@
-/* treant: sculpted model, loaded on demand (needs bossform.js) */
-/* the model itself is assets/glb/treant.glb (binary, a quarter smaller than text) */
-(()=>{const k="treant",cfg={"n":139,"sig":2122435204,"hide":[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,24,25,27,28,30,31,33,34,36,37,38,39,40,41,42,43,44,46,47,48,49,50,51,52,53,54,55,56,57,59,62,63,65,66,68,69,71,72,74,75,76,77,78,79,80,81,89,90,92,93,95,96,97,98,99,101,102,104,105,107,108,110,111,112,113,114,116,117,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138],"z":{"lf":1,"rim":0.16,"col":1.05,"env":0.8}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
-  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();

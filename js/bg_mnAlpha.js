@@ -1,3 +1,0 @@
-/* mnAlpha: sculpted model, loaded on demand (needs bossform.js); the model is assets/glb/mnAlpha.glb */
-(()=>{const k="mnAlpha",cfg={"n":47,"sig":420392942,"hide":[1,2,4,6,7,8,9,10,11,12,13,14,15,16,18,20,21,23,25,26,28,30,31,33,35,36,39,41,43,45,46],"z":{"off":[],"col":0.9}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]="load";const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==="function")P.forEach(glbUnmask)};
-  fetch("assets/glb/"+k+".glb").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn("model "+k+" not loaded",e);fail()})})();

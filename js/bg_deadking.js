@@ -1,4 +1,0 @@
-/* deadking: sculpted model, loaded on demand (needs bossform.js) */
-/* the model itself is assets/glb/deadking.glb (binary, a quarter smaller than text) */
-(()=>{const k="deadking",cfg={"n":100,"sig":-1610585669,"hide":[6,7,8,9,10,11,13,14,15,16,17,18,19,25,27,32,33,34,35,36,37,41,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,71,73,75,77,78,79,80,81,85,86,87,88,89,93,94,95,96,97,98,99],"z":{"rim":0.22,"col":1.0,"env":1.15,"em":1.1,"colf":1.1,"off":[20,21,22,23,24,26,28]}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
-  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();

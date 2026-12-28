@@ -1,3 +1,0 @@
-/* crGuard: sculpted model, loaded on demand (needs bossform.js); the model is assets/glb/crGuard.glb */
-(()=>{const k="crGuard",cfg={"n":44,"sig":-41962933,"hide":[2,3,4,5,6,7,8,10,11,12,14,15,17,18,20,21,22,23,24,26,27,29,30,31,32,33,35,37,38,40,42,43],"z":{"off":[],"col":0.9,"em":0.8}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]="load";const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==="function")P.forEach(glbUnmask)};
-  fetch("assets/glb/"+k+".glb").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn("model "+k+" not loaded",e);fail()})})();

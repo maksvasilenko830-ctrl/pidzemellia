@@ -1,3 +1,0 @@
-/* armSword: sculpted model, loaded on demand (needs bossform.js); the model is assets/glb/armSword.glb */
-(()=>{const k="armSword",cfg={"n":46,"sig":-2098810891,"hide":[1,2,3,4,5,6,8,9,10,11,12,14,15,16,17,18,20,21,22,23,24,25,27,28,29,30,32,33,34,35,36,37,38,39,41,42,43,44,45],"z":{"off":[],"col":0.9}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]="load";const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==="function")P.forEach(glbUnmask)};
-  fetch("assets/glb/"+k+".glb").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn("model "+k+" not loaded",e);fail()})})();
