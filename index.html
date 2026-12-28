@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Підземелля: прототип</title>
+<meta name="claude:search" content="Браузерна фентезі гра в стилі roguelike з камерою зверху під кутом, як у Доті. П’ять героїв (танк, вбивця, лучниця, маг, некромант) проходять ліс, пустелю й зиму з місіями в кімнатах, міні-босами й босами, а в кінці б'ються з крижаним драконом. Схоже на Hades або Aghanim's Labyrinth.">
+
+
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/inter-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/inter-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Cinzel;font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cinzel-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Cinzel;font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/cinzel-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{--bg:#0e0c14;--ink:#efe6d4;--gold:#d9a441;--red:#c23b2a;--blue:#3d7bd9;--panel:rgba(18,14,22,.86)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden;user-select:none}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer}
+#game,#ov{position:fixed;inset:0}
+#ov{pointer-events:none}
+.scr{position:fixed;inset:0;display:none;align-items:center;justify-content:safe center;flex-direction:column;gap:18px;padding:24px;background:radial-gradient(ellipse at center,rgba(40,24,30,.7),rgba(8,6,10,.96));z-index:20;overflow:auto}
+.scr.on{display:flex}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Refined skill tiles: illustrated glyph, material-like frame and readable cooldown veil. */
+.sk{background:radial-gradient(circle at 50% 28%,rgba(112,91,126,.38),transparent 58%),linear-gradient(145deg,#302638,#15111a 72%);border:1px solid rgba(202,169,112,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.32);transition:transform .16s,border-color .16s,box-shadow .16s}
+.sk .ico{position:absolute;top:7px;left:50%;transform:translateX(-50%);font-family:Georgia,serif;font-size:25px;line-height:1;color:#e8c987;text-shadow:0 0 9px rgba(232,201,135,.38),0 2px 3px #000;pointer-events:none}
+.sk .n{position:absolute;bottom:15px;left:2px;right:2px;margin:0;font-size:9.5px;font-weight:700;letter-spacing:.01em;text-shadow:0 1px 3px #000}
+.sk .k{z-index:2;background:rgba(0,0,0,.36);border-radius:3px;padding:0 3px}
+.sk .cd{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.82));z-index:1}
+.sk .ct{z-index:3;text-shadow:0 2px 4px #000}
+.sk .pips{z-index:3}.sk:hover{transform:translateY(-2px);border-color:#f0d18a;box-shadow:0 0 14px rgba(217,164,65,.2),inset 0 1px 0 rgba(255,255,255,.16)}
+.sk.lock .ico{filter:grayscale(.85);opacity:.55}.sk.pas .ico{color:#a8d7f0;text-shadow:0 0 10px rgba(100,190,255,.4)}
+
+
+/* Dark-fantasy presentation pass: cinematic hero portraits and animated ability sockets. */
+.card{position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(42,32,40,.96),rgba(12,10,16,.96));border-color:rgba(180,151,108,.55);box-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.07)}
+.card .ico{height:190px!important;border-radius:8px;border:1px solid rgba(219,190,135,.4);box-shadow:inset 0 -45px 55px rgba(8,6,10,.65),0 6px 18px rgba(0,0,0,.35);background-size:cover!important}
+.card .ico img{object-fit:cover;object-position:center 22%;filter:saturate(.92) contrast(1.08);transition:transform .45s,filter .45s}
+.card:hover .ico img{transform:scale(1.055);filter:saturate(1.12) contrast(1.12)}
+.card h2{text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.card .role{letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.sk{overflow:hidden;isolation:isolate}
+.sk:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,226,165,.18),transparent 82%);animation:skillOrbit 8s linear infinite;opacity:.5;pointer-events:none}
+.sk:hover{border-color:#f0d18a;box-shadow:0 0 18px rgba(205,161,78,.28),inset 0 1px 0 rgba(255,255,255,.2)}
+.sk .ico{filter:drop-shadow(0 0 7px rgba(255,210,120,.35))}
+@keyframes skillOrbit{to{transform:rotate(360deg)}}
+#portrait{overflow:hidden;box-shadow:0 0 0 2px rgba(215,178,112,.25),0 0 22px rgba(164,117,65,.2)}
+#portrait img{filter:contrast(1.08) saturate(.9)}
+
+
+/* shop: tabs, item grid, tooltip panel, bag */
+.shopBody{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media(max-width:860px){.shopBody{grid-template-columns:1fr}}
+#shopTabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.stab{padding:8px 14px;border-radius:8px;border:1px solid #4a3c52;background:#1d1724;color:var(--ink);font-weight:700;font-size:14px;min-height:38px}
+.stab.on{background:linear-gradient(#5a4320,#3a2a14);border-color:var(--gold);color:#ffe9b0}
+#shopGrid{max-height:62vh;overflow:auto;padding-right:4px}
+#shopGrid h4{margin:10px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#bfa97a}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:7px}
+.stile{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 3px 5px;border-radius:9px;background:#1d1724;border:1px solid #3d3146;color:var(--ink);min-height:74px}
+.stile:hover{border-color:var(--gold);background:#2a2034;transform:translateY(-1px)}
+.stile em{font-style:normal;font-size:11px;color:#ffd166;font-weight:700}
+.stile.poor{opacity:.55}.stile.poor em{color:#c8a0a0}
+.stile.ready{box-shadow:0 0 0 1px #4ad06a inset;border-color:#4ad06a}.stile.ready em{color:#a8ffb8}
+.stile.own::after{content:'✔';position:absolute;top:3px;right:5px;font-size:10px;color:#8ad89a}
+.scons .row{margin-bottom:6px}
+.shopSide{display:flex;flex-direction:column;gap:8px}
+#shopTip{min-height:250px;border-radius:12px;border:1px solid #6b5636;background:linear-gradient(160deg,#241c2c,#120e17);padding:12px;box-shadow:0 8px 24px #0008}
+.tipHint b{display:block;color:var(--gold);margin-bottom:6px}.tipHint span{font-size:13px;color:#b8acc0;line-height:1.45}
+.tipHead{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-bottom:8px}
+.tipHead b{display:block;font-size:16px}.tipHead em{font-style:normal;color:#ffd166;font-weight:800;font-size:16px;text-align:right}
+.tipHead em small{display:block;font-size:10px;color:#a8988a;font-weight:600}
+.tier{font-size:11px;color:#a8a0b0}.tier.t2{color:#9fd8ff}.tier.t3{color:#ffb84a}.tier.t4{color:#d08aff}
+.tipStats{margin:0 0 8px;padding-left:18px;font-size:13px;color:#a8f0b0;line-height:1.5}
+.tipFx{border-left:3px solid #ffb84a;background:#2a1e10;border-radius:6px;padding:6px 9px;margin-bottom:8px}
+.tipFx b{display:block;color:#ffcf70;font-size:13px}.tipFx span{font-size:12.5px;color:#e8d8c0;line-height:1.4}
+.tipSub{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#9a8e7a;margin:6px 0 4px}
+.tree{display:flex;flex-direction:column;gap:4px}.tree.d1{margin-left:16px;border-left:1px dashed #5a4a60;padding-left:8px}
+.tnode{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#d8d0e0}.tnode small{display:block;font-size:10.5px;color:#ffd166}
+.tnode.ok span{color:#a8ffb8}.tnode.ok small{color:#7ad890}
+.feei{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;border-radius:6px;background:#3a2a14;color:#ffd166}
+.tipUps{display:flex;gap:5px;flex-wrap:wrap}.upI{padding:2px;border-radius:6px;border:1px solid #3d3146;background:#1d1724}.upI:hover{border-color:var(--gold)}
+.tipFoot{margin-top:9px;font-size:12px;color:#c8b890;text-align:right}
+#invList .slotI{min-height:70px}#invList .slotI.flash{animation:invFlash .6s}
+@keyframes invFlash{0%{box-shadow:0 0 0 3px #ffd166}100%{box-shadow:0 0 0 0 #ffd16600}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<canvas id="ov"></canvas>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;display:none;z-index:5}
+.lb{position:fixed;left:0;right:0;height:0;background:#000;z-index:6;transition:height .5s ease;pointer-events:none}#lbT{top:0}#lbB{bottom:0}
+body.cine .lb{height:9vh}
+#bot,#tl,#top,#tr,.gear{transition:opacity .35s}
+body.cine #bot,body.cine #tl,body.cine #top,body.cine #tr,body.cine .gear{opacity:0}
+#cineSkip{position:fixed;right:20px;bottom:3vh;z-index:7;color:#cfd8e6;font:600 13px Inter,sans-serif;letter-spacing:.04em;opacity:0;transition:opacity .4s;pointer-events:none}
+body.cine #cineSkip{opacity:.8}
+#hud.on{display:block}
+#hud::before,#hud::after{content:'';position:absolute;left:0;right:0;pointer-events:none}#hud::before{top:0;height:130px;background:linear-gradient(rgba(0,0,0,.5),transparent)}#hud::after{bottom:0;height:190px;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+#hud>*{z-index:1}
+#top{position:absolute;top:12px;left:50%;transform:translateX(-50%);text-align:center}
+#stageTxt{font-family:Cinzel,serif;font-weight:800;font-size:18px;color:var(--gold);text-shadow:0 2px 6px #000}
+#timer{font-family:Cinzel,serif;font-size:34px;font-weight:800;text-shadow:0 2px 8px #000}
+#timer.warn{color:#ff6a50}
+#tl{position:absolute;top:14px;left:16px;display:flex;flex-direction:column;gap:6px;font-weight:700;text-shadow:0 2px 4px #000}
+#gold{color:#ffd166;font-size:20px}
+#lives{font-size:20px;color:#ff5a5a;letter-spacing:2px}
+#tr{position:absolute;top:14px;right:16px;text-align:right;font-size:13px;opacity:.85;text-shadow:0 1px 3px #000}
+#bot{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:min(560px,94vw)}
+.bar{position:relative;width:100%;height:18px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.18);border-radius:4px;overflow:hidden}
+.bar i{position:absolute;inset:0;width:100%;transform-origin:left}
+.bar b{position:absolute;inset:0;font-size:12px;display:flex;align-items:center;justify-content:center;text-shadow:0 1px 2px #000}
+#hpFill{background:linear-gradient(#e0503c,#9a2216)}
+#mpFill{background:linear-gradient(#4d8ff0,#1d4fa8)}
+#skills{display:flex;gap:10px}
+.sk{position:relative;width:62px;height:62px;border-radius:8px;background:linear-gradient(#2a2232,#17121c);border:2px solid #6b5636;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.sk .k{position:absolute;top:2px;left:5px;font-weight:700;font-size:13px;color:var(--gold)}
+.sk .n{font-size:10.5px;text-align:center;line-height:1.1;padding:0 3px;margin-top:8px}
+.sk .m{position:absolute;bottom:2px;right:5px;font-size:10px;color:#8fb6ff}
+.sk .cd{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);height:0}
+.sk .ct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.sk.nom{border-color:#3a3550}
+.sk.lock{opacity:.4}
+.sk.pas{border-color:#4a6b8a}
+.slot{position:relative}
+.pips{position:absolute;bottom:3px;left:5px;display:flex;gap:2px}
+.pips i{width:6px;height:6px;border-radius:50%;background:#3a3340}
+.pips i.on{background:var(--gold)}
+.plus{pointer-events:auto;position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:28px;height:26px;border-radius:6px;border:0;background:var(--gold);color:#1a1206;font-weight:800;font-size:18px;line-height:1;display:none;animation:pl 1s infinite alternate}
+.plus.on{display:block}
+@keyframes pl{to{box-shadow:0 0 12px #ffd166}}
+
+
+#tl{flex-direction:row!important;align-items:flex-start;gap:10px!important}
+#portrait{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);overflow:hidden;flex:none}
+#portrait img{width:100%;height:100%;object-fit:cover}
+#invHud{display:flex;gap:3px;margin-top:4px}
+.gear{pointer-events:auto;position:absolute;top:84px;right:16px;padding:6px 12px;border-radius:7px;border:1px solid #6b5636;background:rgba(18,14,22,.8);color:var(--ink);font-size:13px;min-height:32px}
+#tr{top:12px!important}
+.card .ico{height:150px!important;position:relative;overflow:hidden}
+.card .ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.iic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;background:radial-gradient(circle at 35% 30%,var(--c),#1a1420 120%);border:1px solid rgba(255,255,255,.25);font-weight:800;color:#fff;text-shadow:0 1px 2px #000;flex:none;font-family:Cinzel,serif}
+.iic.big{border:2px solid var(--gold)}
+.iic svg{width:82%;height:82%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}.iic{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 45%,#2a2230),#120e16 120%)!important}
+.box.wide{width:min(1180px,100%)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cols h3{font-size:16px;color:var(--gold);margin:6px 0 8px}.cols h3 small,.box h3 small{font-family:Inter;font-size:11px;color:#aaa;font-weight:400}
+#invList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.slotI{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:8px;background:#1d1724;border:1px solid #3d3146;color:var(--ink);font-size:11px;text-align:center;min-height:86px;justify-content:center}
+.slotI small{color:#ffd166;font-size:10px}.slotI.empty{color:#665a70}
+.row{display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;margin-bottom:5px;border-radius:8px;background:#1d1724;border:1px solid #3d3146;color:var(--ink);text-align:left;min-height:44px}
+.row span:nth-child(2){flex:1;display:flex;flex-direction:column}.row small{font-size:11px;opacity:.75}.row em{font-style:normal;color:#ffd166;font-weight:700;font-size:13px}
+.row[data-poor]{opacity:.5}.row:hover,.slotI:hover{border-color:var(--gold)}
+.rec{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:9px;margin-bottom:7px;border-radius:9px;background:#1d1724;border:1px solid #3d3146}
+.rec b{font-size:14px}.rec small{display:block;font-size:11px;color:#9fd8a0}
+.parts{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;align-items:center}.parts i{font-style:normal;opacity:.5;font-size:11px}
+.need{font-size:10.5px;padding:2px 6px;border-radius:5px;background:#2a2232;color:#bbb}.need.ok{background:#1e4a2a;color:#a0ffb0}
+.rec button{grid-column:1/-1;padding:8px;border-radius:7px;border:0;background:var(--gold);color:#1a1206;font-weight:700;min-height:38px}
+.rec button:disabled{background:#3a3340;color:#8a8090}
+#shopMsg{color:#ff8a70;font-weight:600;font-size:13px;flex:1;text-align:center}
+#augScr .box,#setScr .box{background:var(--panel);border:2px solid #6b5636;border-radius:14px;padding:20px;width:min(820px,100%)}
+#augScr .box .head,#setScr .box .head,#shop .box .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+#augScr h2,#setScr h2{color:var(--gold);font-size:28px}
+#augList{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+#augScr .box{max-height:94vh;overflow:auto}.aug[disabled]{opacity:.45}.aug.sel{opacity:1;border-color:#e8c060}
+.aug{display:flex;flex-direction:column;gap:5px;text-align:left;padding:14px;border-radius:10px;background:#1d1724;border:2px solid #3d3146;color:var(--ink)}
+.aug small{color:var(--gold);font-size:11.5px}.aug b{font-family:Cinzel,serif;font-size:17px}.aug span{font-size:13px;opacity:.85}
+.aug:hover:not(:disabled){border-color:var(--gold)}.aug.sel{border-color:#40ff80}.aug:disabled{opacity:.35}
+.presets{display:flex;gap:8px;flex-wrap:wrap}.pre{flex:1;padding:12px;border-radius:8px;border:2px solid #3d3146;background:#1d1724;color:var(--ink);font-weight:700;font-size:16px;min-height:44px}.pre.sel{border-color:var(--gold);color:var(--gold)}
+#setScr h3{font-size:15px;color:var(--gold);margin:14px 0 8px}
+.bindRow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #2a2232}
+.bindRow button{min-width:110px;padding:8px;border-radius:7px;border:1px solid #6b5636;background:#2a2232;color:var(--ink);font-weight:700;min-height:38px}.bindRow button.wait{border-color:#40ff80;color:#40ff80}
+#bindWarn{color:#ff8a70;font-size:13px;min-height:18px;margin:6px 0}.hint{font-size:13px;opacity:.75}.chk{display:flex;gap:8px;align-items:center;margin-top:10px}
+
+
+#title{background:radial-gradient(ellipse at 50% 60%,rgba(10,8,16,.15),rgba(6,4,10,.78));justify-content:safe center}
+.tbox{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px}
+.tbox h1{font-size:clamp(48px,10vw,110px);font-weight:800;letter-spacing:.02em;background:linear-gradient(#fff2c0,#d9a441 55%,#8a5a14);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(0,0,0,.7))}
+.tbox .kick{margin:0;font-size:13px;color:#c8b48a;letter-spacing:.06em}
+.tbox .tag{margin:0;font-size:18px;max-width:560px;color:#efe6d4;text-shadow:0 2px 8px #000}
+.tbtns{display:flex;flex-direction:column;gap:10px;margin-top:14px;width:min(320px,80vw)}
+.tbtns .btn{width:100%;background:rgba(14,10,18,.6)}.btn.big{font-size:22px;padding:16px;border-width:3px}
+/* short screens (laptops, the artifact panel): smaller title, the extra modes in two columns, so everything fits without scrolling */
+@media (max-height:880px){.tbox{gap:8px;padding:14px}.tbox h1{font-size:clamp(40px,9vh,88px);line-height:1.05}.tbox .tag{font-size:15px}
+  .tbtns{display:grid;grid-template-columns:1fr 1fr;width:min(580px,94vw);gap:8px;margin-top:6px}.tbtns .btn{padding:9px 10px;font-size:14px}.tbtns .btn.big{grid-column:1/-1;font-size:20px;padding:12px}.tbtns .btn:last-child:nth-child(even){grid-column:1/-1}}
+.ver{font-size:12px;opacity:.55;margin:10px 0 0}
+.mhead{display:flex;align-items:center;justify-content:space-between;width:min(1000px,100%);gap:10px}.mhead span{width:110px}
+.helpL{line-height:1.7;padding-left:20px}
+#help .box{background:var(--panel);border:2px solid #6b5636;border-radius:14px;padding:20px}#help h2{color:var(--gold);font-size:28px}
+#help .head{display:flex;justify-content:space-between;align-items:center}
+.sl{display:flex;align-items:center;gap:12px;padding:6px 0}.sl span{width:80px}.sl input{flex:1;accent-color:#d9a441;height:28px}
+
+#lvTxt{font-size:13px;font-weight:600;text-shadow:0 1px 3px #000;color:#ffd166}
+#bossWrap{position:absolute;top:84px;left:50%;transform:translateX(-50%);width:min(520px,80vw);display:none;text-align:center}
+#bossWrap h3{font-size:16px;color:#ff8a70;margin-bottom:4px;text-shadow:0 2px 6px #000}
+#bossFill{background:linear-gradient(#b02a2a,#5a0f0f)}
+#bossWrap .bar{position:relative}#bossTxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 12px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px #000}
+#stars{display:none;gap:10px;justify-content:center;margin-top:5px;font:600 12.5px Inter,sans-serif;color:#b8b0c0}#stars span.on{color:#ffd166}
+#diffList{display:grid;grid-template-columns:repeat(3,minmax(200px,1fr));gap:12px;max-width:900px;margin:14px auto}
+.dcard{display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 16px;border-radius:12px;background:linear-gradient(160deg,#211a28,#120e16);border:2px solid color-mix(in srgb,var(--c) 55%,#2a2230);color:var(--ink);cursor:pointer}
+.dcard:hover{border-color:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}.dcard b{font-family:Cinzel,serif;font-size:19px;color:var(--c)}.dcard span{font-size:13.5px;opacity:.9}.dcard small{font-size:11.5px;opacity:.7}
+#abyssRow{max-width:900px;margin:0 auto}.dcard.abyss{cursor:default}.dcard.locked{opacity:.5}.abc{display:flex;gap:8px;align-items:center}.abc button{padding:6px 12px;border-radius:7px;border:1px solid #6b4a8a;background:#241830;color:#fff;cursor:pointer}.abc button:disabled{opacity:.4;cursor:default}.abc em{font-style:normal;font-weight:700;min-width:80px;text-align:center}
+#banner{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-family:Cinzel,serif;font-weight:800;font-size:clamp(24px,4vw,44px);text-align:center;color:var(--gold);text-shadow:0 3px 12px #000;opacity:0;transition:opacity .3s}
+#banner small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:16px;color:var(--ink);margin-top:6px}
+#vig{position:absolute;inset:0;box-shadow:inset 0 0 160px rgba(200,20,20,.0);transition:box-shadow .15s}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .3s;z-index:15}
+
+</style>
+<div id="hud">
+  <div id="vig"></div>
+  <div id="tl"><div id="portrait"></div><div><div id="gold">● 0</div><div id="lives">♥♥♥</div><div id="invHud"></div></div></div>
+  <div id="top"><div id="stageTxt">Табір</div><div id="timer"></div><div id="obj"></div><div id="stars"></div></div>
+  <button id="hudSet" class="gear">Налаштування</button><button id="hudFull" class="gear" style="top:124px">На весь екран</button><button id="hudMute" class="gear" style="top:164px">🔊 Звук</button><div id="tr">WASD — рух · ЛКМ — атака<br>Скіли — клавіші на слотах · E — взаємодія<br>Shift або Ctrl + клавіша скіла — прокачати · Esc — пауза</div>
+  <div id="bossWrap"><h3 id="bossName">Темний лицар</h3><div class="bar"><i id="bossFill"></i><b id="bossTxt"></b></div></div>
+  <div id="banner"></div>
+  <div id="bot">
+    <div class="bar"><i id="hpFill"></i><b id="hpTxt"></b></div>
+    <div class="bar" style="height:12px"><i id="mpFill"></i><b id="mpTxt" style="font-size:10px"></b></div>
+    <div class="bar" style="height:6px"><i id="xpFill" style="background:linear-gradient(#ffd166,#b07a1a)"></i></div>
+    <div id="lvTxt"></div><div id="status"></div>
+    <div id="skills" style="margin-top:22px"></div>
+  </div>
+</div>
+<div id="fade"></div>
+<div class="lb" id="lbT"></div><div class="lb" id="lbB"></div><div id="cineSkip">Пробіл — пропустити</div>
+
+<style>
+#menu{justify-content:safe center;background:radial-gradient(ellipse at center,rgba(20,14,20,.35),rgba(8,6,10,.82))}#menu h1{font-size:clamp(34px,6vw,58px);color:var(--gold);text-align:center;text-shadow:0 4px 20px rgba(217,164,65,.35)}
+#menu p.sub{margin:0;opacity:.8;text-align:center}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;width:min(1000px,100%)}
+.card{background:var(--panel);border:2px solid #4a3a26;border-radius:12px;padding:18px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+.card:hover,.card:focus-visible{border-color:var(--gold);transform:translateY(-3px);outline:none}
+.card h2{font-size:24px}
+.card .role{font-size:13px;color:var(--gold);font-weight:600}
+.card .st{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:13px}
+.card .st span:nth-child(odd){opacity:.7}
+.card ul{margin:0;padding-left:18px;font-size:13px}
+.card .ico{height:70px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.note{font-size:12px;opacity:.6;text-align:center}
+
+</style>
+<div id="title" class="scr on">
+  <div class="tbox">
+    <p class="kick">Roguelike · Action RPG</p>
+    <h1>Підземелля</h1>
+    <p class="tag">Крізь ліс, пустелю й вічну зиму — до лігва Крижаного дракона</p>
+    <div class="tbtns"><button class="btn big" id="tPlay">Грати</button><button class="btn" id="tBoss" title="Одразу до дракона: максимальний рівень, з типовими предметами кінця забігу">Бій з драконом</button><button class="btn" id="tSecret" title="Одразу до таємного боса: максимальний рівень, з типовими предметами кінця забігу">Таємний бос</button><button class="btn" id="tBoss2" title="Той самий бій, але з драконом із твого архіву">Дракон (твоя модель)</button><button class="btn" id="tSet">Налаштування</button><button class="btn" id="tHelp">Як грати</button><button class="btn" id="tFull">На весь екран</button></div>
+    <p class="ver">Прототип · версия 2.6.1 · Новый Кардинал Пустоты в две стадии: рыцарь, а с 60% здоровья — чудовище (модель и анимации из твоего файла). Озвучка: Кардинал, Король Бессмертных, Первый Бог, рёвы Ледяного дракона и реплики шести героев (Танк, Лучница, Убийца, Маг, Некромант, Громовержец) — с субтитрами и портретами, отдельной громкостью и выключателем субтитров. Меню как в Доте: вкладки сверху, вкладка «Герои» со страницей каждого героя (история, роли, сложность, характеристики, все навыки с маной и перезарядкой, реплики, 3D-герой, которого можно крутить), кнопка «Играть» справа внизу с выбором режима и быстрым стартом. Тренировка как демо в Доте: манекен со счётчиком урона в секунду, справа портреты боссов — щелчок призывает босса, после победы — время боя и средний урон. Герои, их навыки и новое меню — на русском; остальная игра переводится в следующем патче.</p>
+  </div>
+</div>
+<div id="help" class="scr"><div class="box" style="max-width:640px">
+  <div class="head"><h2>Як грати</h2><button class="btn" id="helpClose">Назад</button></div>
+  <ul class="helpL">
+    <li><b>WASD</b> — рух, <b>ліва кнопка миші</b> — атака в бік курсора.</li>
+    <li><b>Скіли</b> — Z X C V (або 1 2 3 4 у налаштуваннях). Пасивка мага й інших — F / 5.</li>
+    <li><b>Shift або Ctrl + клавіша скіла</b> або «+» над слотом — вкласти очко прокачки. Ульта відкривається з 4, 8 і 12 рівня.</li>
+    <li><b>E</b> — поговорити з торговцем (предмети й рецепти) або з мудрецем у таборі (примочка до скіла).</li>
+    <li>Кімната триває 2 хвилини. Потім зі входу вилітає <b>Жнець</b> — біжи до виходу.</li>
+    <li>Червоні бочки — здоров’я, сині — мана, скрині — золото. Розбивай їх атаками.</li>
+    <li>Червоні кола, смуги й конуси на землі — удари ворогів. Виходь із них до заповнення.</li>
+  </ul></div></div>
+<div id="diffScr" class="scr">
+  <div class="mhead"><button class="btn" id="diffBack">← Назад</button><h1>Обери складність</h1><span></span></div>
+  <p class="sub">Чим вища складність, тим міцніші вороги і тим більше золота за зірки.</p>
+  <div id="diffList"></div><div id="abyssRow"></div>
+</div>
+<div id="menu" class="scr">
+  <div class="mhead"><button class="btn" id="menuBack">← Назад</button><h1>Обери героя</h1><span></span></div>
+  <p class="sub">Ліс → Пустеля → Зима → Лігво дракона. 3 життя. Обери героя.</p>
+  <p id="menuMode" style="color:#ff9a60;font-weight:700;margin:4px 0;min-height:1em"></p>
+  <div id="cards"></div>
+  <button class="btn" id="menuSet">Налаштування клавіш</button>
+  <p class="note">Скіли з позначкою «тимчасовий» ще чекають на твій опис.</p>
+</div>
+
+<style>
+#shop .box{background:var(--panel);border:2px solid #6b5636;border-radius:14px;padding:20px;width:min(1180px,100%)}
+#setScr{z-index:30}
+#shop .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+#shop h2{color:var(--gold);font-size:28px}
+#shopGold{font-size:20px;font-weight:700;color:#ffd166}
+#items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.it{background:#1d1724;border:1px solid #3d3146;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.it b{font-size:15px}
+.it span{font-size:13px;opacity:.8}
+.it button{margin-top:auto;padding:9px;border-radius:7px;border:0;background:var(--gold);color:#1a1206;font-weight:700;min-height:40px}
+.it button:disabled{background:#3a3340;color:#8a8090;cursor:default}
+.btn{padding:12px 26px;border-radius:9px;border:2px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;font-size:16px;min-height:44px}
+.btn:hover{background:var(--gold);color:#1a1206}
+#over h1,#pause h1{font-size:clamp(34px,6vw,54px);color:var(--gold)}
+#over p{margin:0;font-size:17px;text-align:center}
+
+</style>
+<div id="shop" class="scr">
+  <div class="box wide">
+    <div class="head"><h2>Торговець</h2><div id="shopGold">● 0</div><div id="shopMsg"></div><button class="btn" id="shopClose">Закрити (E)</button></div>
+    <div class="shopBody">
+      <section class="shopMain"><div id="shopTabs"></div><div id="shopGrid"></div></section>
+      <aside class="shopSide"><div id="shopTip"></div><h3>Сумка <small>(6 слотів · клік — продати за 50%)</small></h3><div id="invList"></div></aside>
+    </div>
+  </div>
+</div>
+<div id="augScr" class="scr"><div class="box"><div class="head"><h2>Мудрець</h2><button class="btn" id="augClose">Закрити (E)</button></div><p id="augNote"></p><div id="augList"></div></div></div>
+<div id="setScr" class="scr"><div class="box" style="max-width:520px"><div class="head"><h2>Налаштування</h2><button class="btn" id="setClose">Готово</button></div>
+  <h3>Розкладка скілів</h3><div class="presets"><button id="presetZ" class="pre">Z X C V + F</button><button id="presetN" class="pre">1 2 3 4 + 5</button></div>
+  <h3>Свої клавіші <small>(клікни і натисни клавішу)</small></h3><div id="bindList"></div><p id="bindWarn"></p>
+  <p class="hint">Прокачати скіл: Shift або Ctrl + його клавіша, або кнопка «+» над слотом.</p>
+  <h3>Звук</h3>
+  <div class="sl"><span>Музика</span><input type="range" id="volMus" min="0" max="1" step="0.05"></div>
+  <div class="sl"><span>Ефекти</span><input type="range" id="volSfx" min="0" max="1" step="0.05"></div>
+  <label class="chk"><input type="checkbox" id="muteChk"> Вимкнути весь звук</label>
+  <h3>Графіка</h3><div class="presets"><button id="qHigh" class="pre">Висока якість</button><button id="qLow" class="pre">Швидко (слабкий ПК)</button></div>
+  <label class="chk"><input type="checkbox" id="aimChk"> Затиснув клавішу скіла — бачиш зону дії, відпустив — каст</label>
+  <label class="chk"><input type="checkbox" id="cineChk"> Кінокамера на босах (поява, зліт, удари). Колесо миші — наближення камери</label></div></div>
+<div id="pause" class="scr"><h1>Пауза</h1><div id="pauseSk" style="max-width:640px;font-size:14px;background:var(--panel);border-radius:10px;padding:14px 18px"></div><button class="btn" id="resume">Продовжити</button><button class="btn" id="pauseSet">Налаштування</button><button class="btn" id="toMenu">У головне меню</button></div>
+<div id="over" class="scr"><h1 id="overT">Гру закінчено</h1><p id="overP"></p><button class="btn" id="again">Грати ще раз</button></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/BufferGeometryUtils.js"></script>
+<script src="js/core.js"></script>
+<script src="js/models.js"></script>
+<script src="js/heroes3d.js"></script>
+<script src="js/creatures.js"></script>
+<script src="js/dragon2.js"></script>
+<script src="js/vfx.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/music.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/world.js"></script>
+<script src="js/enemies.js"></script>
+<script src="js/bossrig.js"></script>
+<script src="js/heroes.js"></script>
+<script src="js/allies.js"></script>
+<script src="js/items.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/features.js"></script>
+<script src="js/lands.js"></script>
+<script src="js/horde.js"></script>
+<script src="js/titans.js"></script>
+<script src="js/titans2.js"></script>
+<script src="js/quests.js"></script>
+<script src="js/heroes2.js"></script>
+<script src="js/polish.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/sfxbank.js"></script>
+<script src="js/sfxlib.js"></script>
+<script src="js/callouts.js"></script>
+<script src="js/augs2.js"></script>
+<script src="js/balance.js"></script>
+<script src="js/relic_update.js"></script>
+<script src="js/duel.js"></script>
+<script src="js/coop.js"></script>
+<script src="js/netfx.js"></script>
+<script src="js/perf.js"></script>
+<script src="js/vfx2.js"></script>
+<script src="js/fixes.js"></script>
+<script src="js/post.js"></script>
+<script src="js/artstyle.js"></script>
+<script src="js/artlands.js"></script>
+<script src="js/artlands2.js"></script>
+<script src="js/artfx.js"></script>
+<script src="js/rig2.js"></script>
+<script src="js/anim2.js"></script>
+<script src="js/artskills.js"></script>
+<script src="js/bossfx.js"></script>
+<script src="js/bossart.js"></script>
+<script src="js/bossart2.js"></script>
+<script src="js/bosskit.js"></script>
+<script src="js/cardinal.js"></script>
+<script src="js/bossbible.js"></script>
+<script src="js/bossbible2.js"></script>
+<script src="js/bossbible3.js"></script>
+<script src="js/bossvis.js"></script>
+<script src="js/icons2.js"></script>
+<script src="js/heroviz.js"></script>
+<script src="js/classfx.js"></script>
+<script src="js/bossfix.js"></script>
+<script src="js/tankmaster.js"></script>
+<script src="js/hmkit.js"></script>
+<script src="js/hm1.js"></script>
+<script src="js/hm2.js"></script>
+<script src="js/hm3.js"></script>
+<script src="js/hvkit.js"></script>
+<script src="js/hv1.js"></script>
+<script src="js/hv2.js"></script>
+<script src="js/hv3.js"></script>
+<script src="js/ultkit.js"></script>
+<script src="js/aireye.js"></script>
+<script src="js/ult1.js"></script>
+<script src="js/ult2.js"></script>
+<script src="js/ult3.js"></script>
+<script src="js/sk1.js"></script>
+<script src="js/sk2.js"></script>
+<script src="js/sk3.js"></script>
+<script src="js/sk4.js"></script>
+<script src="js/bossult.js"></script>
+<script src="js/bossult2.js"></script>
+<script src="js/GLTFLoader.js"></script>
+<script src="js/SkeletonUtils.js"></script>
+
+<script src="js/tankglb.js"></script>
+<script src="js/glbhero.js"></script>
+<script src="js/handik.js"></script>
+<script src="js/mage3.js"></script>
+<script src="js/hero3.js"></script>
+<script src="js/basics.js"></script>
+<script src="js/shards.js"></script>
+<script src="js/itemfx.js"></script>
+<script src="js/finals.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/train.js"></script>
+<script src="js/lobby.js"></script>
+<script src="js/vox.js"></script>
+<script src="js/heroes_tab.js"></script>
+<script src="js/codex.js"></script>
+<script src="js/comic.js"></script>
+<script src="js/hg_assassin.js"></script>
+<script src="js/hg_archer.js"></script>
+<script src="js/hg_tank.js"></script>
+<script src="js/hg_mage.js"></script>
+<script src="js/hg_necro.js"></script>
+<script src="js/hg_zeus.js"></script>
+<script src="js/hg_earth.js"></script>
+<script src="js/hg_air.js"></script>
+<script src="js/hg_matter.js"></script>
+<script src="js/hg_sword2.js"></script>
+<script src="js/hg_exile.js"></script>
+<script src="js/hg_mech.js"></script>
+<script src="js/hg_vamp.js"></script>
+<script src="js/hg_wolf.js"></script>
+<script src="js/bossglb.js"></script>
+<script src="js/bg_index.js"></script>
+<script src="js/bossform.js"></script>
+<script src="js/magefx.js"></script>
+<script src="js/mageicons.js"></script>
+<script src="js/cardboss.js"></script>
+<script src="js/itemicons.js"></script>
+<script src="js/keepboss.js"></script>
+<script src="js/look.js"></script>
+<script src="js/look_data.js"></script>
+<script src="js/keeperplus.js"></script>
+<script src="js/keepervox.js"></script>
+<script src="js/moon.js"></script>
+<script src="js/selena.js"></script>
+<script src="js/bossfix2.js"></script>
+<script src="js/ties.js"></script>
+<script src="js/bossmag.js"></script>
+<script src="js/heromag.js"></script>
+<script src="js/heroicons.js"></script>
+<script src="js/economy.js"></script>
+<script src="js/summonitems.js"></script>
+<script src="js/powerscale.js"></script>
+<script src="js/quickbuy.js"></script>
+<script src="js/stars2.js"></script>
+<script src="js/survival.js"></script>
+<script src="js/perffix.js"></script>
+<script src="js/portraits.js"></script>
+<script src="js/market.js"></script>
+<script src="js/ui_skin.js"></script>
+</body>
+</html>

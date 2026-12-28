@@ -1,0 +1,4 @@
+/* hydra: sculpted model, loaded on demand (needs bossform.js) */
+/* the model itself is assets/glb/hydra.glb (binary, a quarter smaller than text) */
+(()=>{const k="hydra",cfg={"n":127,"sig":376733528,"hide":[12,13,15,16,19,20,32,33,35,36,39,40,52,53,55,56,59,60,72,73,75,76,79,80,92,93,95,96,99,100,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126],"z":{"rim":0.16,"col":0.95,"env":1.0,"off":[17,21,37,41,57,61,77,81,97,101]}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
+  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();

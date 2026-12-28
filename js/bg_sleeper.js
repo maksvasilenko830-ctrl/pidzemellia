@@ -1,0 +1,4 @@
+/* sleeper: sculpted model, loaded on demand (needs bossform.js) */
+/* the model itself is assets/glb/sleeper.glb (binary, a quarter smaller than text) */
+(()=>{const k="sleeper",cfg={"n":156,"sig":1610136965,"hide":[3,4,5,7,8,9,11,12,13,15,16,17,19,20,21,23,24,25,27,28,29,31,32,33,35,36,37,39,40,41,43,44,45,47,48,49,51,52,53,55,56,57,121,122,123,124,125,126,127,128,129,130,131,132,133,136,138,140,142,144,146,147,148,149,150,151,152,153,154,155],"z":{"rim":0.3,"col":0.82,"env":0.9,"em":0.55,"colf":1.1,"off":[]}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
+  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();

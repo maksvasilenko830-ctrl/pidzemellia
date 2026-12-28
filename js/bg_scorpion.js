@@ -1,0 +1,4 @@
+/* scorpion: sculpted model, loaded on demand (needs bossform.js) */
+/* the model itself is assets/glb/scorpion.glb (binary, a quarter smaller than text) */
+(()=>{const k="scorpion",cfg={"n":143,"sig":-1419578984,"hide":[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,23,24,25,27,28,29,31,32,33,35,36,37,39,40,41,43,44,45,49,51,52,54,55,56,57,58,60,61,62,63,66,68,69,71,72,73,74,75,77,78,79,80,83,85,86,88,90,91,93,95,96,98,100,101,103,105,106,108,110,111,113,115,116,118,120,121,123,124,125,126,127,128,129,130,132,134,135,137,139,141],"z":{"lf":1,"rim":0.16,"col":1.02,"env":1.0,"off":[136,138,140,142]}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
+  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();

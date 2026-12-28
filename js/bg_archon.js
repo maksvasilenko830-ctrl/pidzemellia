@@ -1,0 +1,4 @@
+/* archon: sculpted model, loaded on demand (needs bossform.js) */
+/* the model itself is assets/glb/archon.glb (binary, a quarter smaller than text) */
+(()=>{const k="archon",cfg={"n":160,"sig":131058557,"hide":[6,7,8,9,10,11,12,13,18,20,21,23,24,26,27,29,30,31,33,34,35,36,37,41,43,44,46,47,49,50,52,53,54,56,57,58,59,60,61,63,64,66,67,69,70,72,73,75,76,78,79,81,82,84,85,87,88,90,91,92,93,102,103,105,106,108,109,111,112,114,115,117,118,120,121,123,124,126,127,128,131,132,134,135,137,138,140,141,143,144,146,147,149,150,152,153,155,156,158,159],"z":{"rim":0.25,"col":1.15,"env":1.2,"em":0.5,"off":[14]}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
+  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();

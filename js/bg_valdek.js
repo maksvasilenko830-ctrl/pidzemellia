@@ -1,0 +1,4 @@
+/* valdek: sculpted model, loaded on demand (needs bossform.js) */
+/* the model itself is assets/glb/valdek.glb (binary, a quarter smaller than text) */
+(()=>{const k="valdek",cfg={"n":91,"sig":-1065674010,"hide":[6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,22,27,28,29,30,31,32,33,34,38,39,40,41,43,44,45,46,47,48,49,50,51,54,56,58,60,62,64,65,66,67,68,70,71,72,73,74,75,76,77,81,82,83,87,88,89,90],"z":{"rim":0.25,"col":1.1,"env":1.2,"em":1.15,"colf":1.1,"off":[21,23]}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
+  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();

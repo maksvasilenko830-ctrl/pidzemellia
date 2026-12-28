@@ -1,0 +1,82 @@
+Pidzemellia — sound effects credits
+
+All sound files in assets/sfx are built from sound packs that their authors dedicated to the public domain
+under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). No attribution is required; it is given here anyway.
+Files were taken from the zuujis-cc0 mirrors of OpenGameArt (github.com/zuujis-cc0), then trimmed, level-matched,
+converted to mono MP3 and packed into the sfx_*.mp3 sheets. Timings are in js/sfxbank.js.
+
+- "10 Impact/Shield Blocks" by StarNinjas — https://opengameart.org/content/10-impactshield-blocks — CC0
+- "15 vocal male strain/hurt/pain/jump sounds" by qubodup — https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds — CC0
+- "16 Monster Growls" by StarNinjas — https://opengameart.org/content/16-monster-growls — CC0
+- "20 Sword Sound Effects (Attacks and Clashes)" by StarNinjas — https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes — CC0
+- "3 dark magic spells" by qubodup — https://opengameart.org/content/3-dark-magic-spells — CC0
+- "37 hits/punches" by qubodup — https://opengameart.org/content/37-hitspunches — CC0
+- "42 Snow and Gravel Footsteps" by qubodup — https://opengameart.org/content/42-snow-and-gravel-footsteps — CC0
+- "5 break, crunch impacts" by qubodup — https://opengameart.org/content/5-break-crunch-impacts — CC0
+- "8 wet squish, slurp impacts" by qubodup — https://opengameart.org/content/8-wet-squish-slurp-impacts — CC0
+- "80 CC0 creature SFX" by rubberduck — https://opengameart.org/content/80-cc0-creature-sfx — CC0
+- "80 CC0 RPG SFX" by rubberduck — https://opengameart.org/content/80-cc0-rpg-sfx — CC0
+- "Air Woosh Move" by Almitory — https://opengameart.org/content/air-woosh-move — CC0
+- "Attack miss or hit sounds(2)" by pauliuw — https://opengameart.org/content/attack-miss-or-hit-sounds2 — CC0
+- "Bat Screeches" by AntumDeluge — https://opengameart.org/content/bat-screeches — CC0
+- "Battle Sound Effects" by Ogrebane — https://opengameart.org/content/battle-sound-effects — CC0
+- "Bear Growls" by AntumDeluge — https://opengameart.org/content/bear-growls — CC0
+- "Bones rattle" by congusbongus — https://opengameart.org/content/bones-rattle — CC0
+- "Breaking Rock" by themightyglider — https://opengameart.org/content/breaking-rock — CC0
+- "Catching fire" by themightyglider — https://opengameart.org/content/catching-fire — CC0
+- "CC0 Deep Monster Roar" by trazzz123 — https://opengameart.org/content/cc0-deep-monster-roar — CC0
+- "Chunky Explosion" by Joth — https://opengameart.org/content/chunky-explosion — CC0
+- "Cure Magic" by Someoneman — https://opengameart.org/content/cure-magic — CC0
+- "Deep Bone Crack/Break SFX" by Zane Little Music — https://opengameart.org/content/deep-bone-crackbreak-sfx — CC0
+- "demon voice" by Tim Rockk — https://opengameart.org/content/demon-voice — CC0
+- "Different steps on wood, stone, leaves, gravel and mud" by TinyWorlds — https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud — CC0
+- "Dog Growl" by bonebrah — https://opengameart.org/content/dog-growl — CC0
+- "Dragon Flap" by VishwaJai — https://opengameart.org/content/dragon-flap-0 — CC0
+- "Earth Element Magic Spell" by qubodup — https://opengameart.org/content/earth-element-magic-spell — CC0
+- "Earthquake and Open sesame" by mieki256 — https://opengameart.org/content/earthquake-and-open-sesame — CC0
+- "Evil laughter" by qubodup — https://opengameart.org/content/evil-laughter — CC0
+- "Explosions" by EZduzziteh — https://opengameart.org/content/explosions-4 — CC0
+- "Fantasy Magic Spell" by Almitory — https://opengameart.org/content/fantasy-magic-spell — CC0
+- "Fantozzi's Footsteps (Grass/Sand & Stone)" by qubodup — https://opengameart.org/content/fantozzis-footsteps-grasssand-stone — CC0
+- "Female RPG Voice Starter Pack" by cicifyre — https://opengameart.org/content/female-rpg-voice-starter-pack — CC0
+- "Fire Staff Sound Effects" by LEGIT Audio — https://opengameart.org/content/fire-staff-sound-effects — CC0
+- "Fireball" by diligentcircle — https://opengameart.org/content/fireball-1 — CC0
+- "Footsteps Leather, Cloth, Armor" by HaelDB — https://opengameart.org/content/footsteps-leather-cloth-armor — CC0
+- "Freeze Spell" by artisticdude — https://opengameart.org/content/freeze-spell-0 — CC0
+- "Ghost breath" by qubodup — https://opengameart.org/content/ghost-breath — CC0
+- "Ghost Monster Voice Moaning & Growling" by qubodup — https://opengameart.org/content/ghost-monster-voice-moaning-growling — CC0
+- "Gorilla Sounds" by AntumDeluge — https://opengameart.org/content/gorilla-sounds — CC0
+- "Ice breaking/shattering" by IgnasD — https://opengameart.org/content/ice-breakingshattering — CC0
+- "Ice spells" by bart — https://opengameart.org/content/ice-spells — CC0
+- "Insect or alien scream" by qubodup — https://opengameart.org/content/insect-or-alien-scream — CC0
+- "Large Wings Flap" by AntumDeluge — https://opengameart.org/content/large-wings-flap — CC0
+- "Magic Spell SFX" by JaggedStone — https://opengameart.org/content/magic-spell-sfx — CC0
+- "Male Grunt/Yelling sounds" by HaelDB — https://opengameart.org/content/male-gruntyelling-sounds — CC0
+- "Mechanical Sounds" by BMacZero — https://opengameart.org/content/mechanical-sounds — CC0
+- "Metal Impact Sounds" by BMacZero — https://opengameart.org/content/metal-impact-sounds — CC0
+- "Monster snarls" by Darsycho — https://opengameart.org/content/monster-snarls — CC0
+- "Monster Sound Effects 2" by Ogrebane — https://opengameart.org/content/monster-sound-effects-2 — CC0
+- "Monster Sound Effects Pack" by Ogrebane — https://opengameart.org/content/monster-sound-effects-pack — CC0
+- "Monster Sound Pack, Volume 1" by Ogrebane — https://opengameart.org/content/monster-sound-pack-volume-1 — CC0
+- "Monster Spawn / Rune / Summon sound (obscure)" by DaGameKnower — https://opengameart.org/content/monster-spawn-rune-summon-sound-obscure — CC0
+- "orc voice" by Tim Rockk — https://opengameart.org/content/orc-voice — CC0
+- "Pain sounds by EmoPreben" by EmoPreben — https://opengameart.org/content/pain-sounds-by-emopreben — CC0
+- "Rain + Long Thunder" by WuxiaScrub — https://opengameart.org/content/rain-long-thunder — CC0
+- "Robotic Transformations" by Mekaal — https://opengameart.org/content/robotic-transformations — CC0
+- "Rocket launch" by qubodup — https://opengameart.org/content/rocket-launch — CC0
+- "RPG Sound Pack" by artisticdude — https://opengameart.org/content/rpg-sound-pack — CC0
+- "Sand spell" by qubodup — https://opengameart.org/content/sand-spell — CC0
+- "Short wind sound" by remaxim — https://opengameart.org/content/short-wind-sound — CC0
+- "Sinister Laugh" by WeaponGuy — https://opengameart.org/content/sinister-laugh — CC0
+- "Skill hit" by pauliuw — https://opengameart.org/content/skill-hit — CC0
+- "Spell sounds" by HaelDB — https://opengameart.org/content/spell-sounds — CC0
+- "Synthesized explosion" by qubodup — https://opengameart.org/content/synthesized-explosion — CC0
+- "Teleport" by diligentcircle — https://opengameart.org/content/teleport — CC0
+- "Teleport Spell" by Ogrebane — https://opengameart.org/content/teleport-spell — CC0
+- "Voice Clip Pack - Male Adventurer RPG" by wolfwoot — https://opengameart.org/content/voice-clip-pack-male-adventurer-rpg — CC0
+- "Water Splash and sand footsteps" by Peludo — https://opengameart.org/content/water-splash-and-sand-footsteps — CC0
+- "Wind, hit, time morph" by qubodup — https://opengameart.org/content/wind-hit-time-morph — CC0
+- "Wolf Monster Sound" by CaveboyTup — https://opengameart.org/content/wolf-monster-sound — CC0
+- "Zombie / Skeleton / Monster Voice Effects" by ArcadeParty — https://opengameart.org/content/zombie-skeleton-monster-voice-effects — CC0
+
+Synthesized layers (Web Audio, js/sfx.js) are original to this game.
