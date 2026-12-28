@@ -63,7 +63,7 @@ const BGL_LIVE=new Set();
 function bglBuildWith(k,fn,self,args){if(!BGL.has[k]||window.BGL_OFF)return fn.apply(self,args);const R=Math.random;Math.random=bglSeed(k);let g;try{g=fn.apply(self,args)}finally{Math.random=R}
   if(!g||!g.userData)return g;const u=g.userData;g.updateMatrixWorld(true);const nodes=[];g.traverse(o=>nodes.push(o));
   u._bglNodes=nodes;u._bglW=nodes.map(o=>o.matrixWorld.clone());u._bglSig=bglSig(nodes);
-  if(BGL.ready[k]){try{bglBind(k,g)}catch(e){console.error('boss glb bind '+k,e)}}else{if(typeof glbMaskVis==='function')glbMaskVis(g,5000);bglEnsure(k);(BGL.pending[k]||(BGL.pending[k]=[])).push(g)}
+  if(BGL.ready[k]){try{bglBind(k,g)}catch(e){console.error('boss glb bind '+k,e)}}else{if(typeof glbMaskVis==='function')glbMaskVis(g,(typeof MOB!=='undefined'&&MOB[k]&&MOB[k].boss)?15000:5000);bglEnsure(k);(BGL.pending[k]||(BGL.pending[k]=[])).push(g)}
   return g}
 /* boss parts built by their own functions (the First God's stone hands) */
 const BGL_FN={godHandL:['godHand',s=>s<0?'godHandL':'godHandR'],godHandR:['godHand',s=>s<0?'godHandL':'godHandR']};

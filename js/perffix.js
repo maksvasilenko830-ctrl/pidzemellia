@@ -86,3 +86,15 @@ function instColorFix(){const has=new Set(),need=[];
 /* 5) The First God's skull is decor, so the static-mesh merge glued its 21 parts into 3 and the sculpted
       skull from the boss pack could not find its pieces ("build differs"). Its parts are kept apart. */
 if(typeof godArenaDecor==='function'){const _g=godArenaDecor;godArenaDecor=function(){const r=_g.apply(this,arguments);try{if(A.godSkull)A.godSkull.traverse(o=>{o.userData.noMerge=1})}catch(e){}return r}}
+
+/* 6) Models arrive over the network (GitHub can be slow: a boss model is 5–12 MB). A boss that was built before its
+      model arrived showed its old look for a while. Now the models of the land's boss, its mini-bosses and elites,
+      and of the next land's boss, are fetched in the background when a room starts, so they are ready in time (only downloaded: the model is unpacked when the enemy appears);
+      a boss still waiting for its model stays hidden up to 15 s instead of 5. */
+function pwuPreload(){if(typeof bglLoad!=='function'||!A||!S.running)return;const ks=new Set();
+  try{for(const t of pwuTypes())ks.add(t)}catch(e){}
+  const st=Math.max(1,S.stage||1);[st-1,st].forEach(i=>{const b=STAGE_BIOME[Math.min(3,i)];const B=b&&BIOMES[b];if(!B)return;if(B.boss)ks.add(B.boss);[].concat(B.elites||[],B.elite?[B.elite]:[]).forEach(k=>ks.add(k))});
+  if(A.B&&A.B.boss)ks.add(A.B.boss);
+  let d=200;for(const k of ks)if(BGL.has[k]&&!BGL.ready[k]&&!BGL.err[k]){setTimeout(()=>{try{if(BGL.ready[k]||BGL.b64[k]||BGL.loading[k])return;bglLoad(k);if(BGL.want&&!(BGL.pending[k]&&BGL.pending[k].length))delete BGL.want[k]}catch(e){}},d);d+=500}}
+{const _er=enterRoom;enterRoom=function(){const r=_er.apply(this,arguments);try{pwuPreload()}catch(e){}return r}}
+{const _sg=startGame;startGame=function(){const r=_sg.apply(this,arguments);try{setTimeout(pwuPreload,1500)}catch(e){}return r}}
