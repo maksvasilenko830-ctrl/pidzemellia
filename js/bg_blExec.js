@@ -1,4 +1,3 @@
-/* blExec: remastered boss model, loaded on demand (see bossglb.js) */
-/* the model itself is assets/glb/blExec.glb (binary, a quarter smaller than text) */
-(()=>{const k="blExec",cfg=null;const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
-  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();
+/* blExec: sculpted model, loaded on demand (needs bossform.js); the model is assets/glb/blExec.glb */
+(()=>{const k="blExec",cfg={"n":58,"sig":1670837453,"hide":[2,4,5,6,7,9,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,40,41,43,44,45,46,48,49,51,52,53,54,56,57],"z":{"off":[],"col":0.9}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]="load";const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==="function")P.forEach(glbUnmask)};
+  fetch("assets/glb/"+k+".glb").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn("model "+k+" not loaded",e);fail()})})();

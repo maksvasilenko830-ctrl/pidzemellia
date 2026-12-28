@@ -1,4 +1,3 @@
-/* htPrime: remastered boss model, loaded on demand (see bossglb.js) */
-/* the model itself is assets/glb/htPrime.glb (binary, a quarter smaller than text) */
-(()=>{const k="htPrime",cfg=null;const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
-  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();
+/* htPrime: sculpted model, loaded on demand (needs bossform.js); the model is assets/glb/htPrime.glb */
+(()=>{const k="htPrime",cfg={"n":36,"sig":831005287,"hide":[2,3,4,5,7,8,9,11,12,14,15,17,18,20,21,23,25,26,28,30,31,32,33,34,35],"z":{"off":[],"col":0.7}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]="load";const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==="function")P.forEach(glbUnmask)};
+  fetch("assets/glb/"+k+".glb").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn("model "+k+" not loaded",e);fail()})})();

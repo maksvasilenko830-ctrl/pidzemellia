@@ -1,4 +1,3 @@
-/* shaman: remastered boss model, loaded on demand (see bossglb.js) */
-/* the model itself is assets/glb/shaman.glb (binary, a quarter smaller than text) */
-(()=>{const k="shaman",cfg=null;const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
-  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();
+/* shaman: sculpted model, loaded on demand (needs bossform.js); the model is assets/glb/shaman.glb */
+(()=>{const k="shaman",cfg={"n":49,"sig":-1575674041,"hide":[1,2,3,4,5,6,8,9,10,11,13,14,15,16,18,19,20,21,22,23,24,25,26,27,29,32,33,34,35,37,38,39,40,41,42,43,45,46,47],"z":{"off":[28,30],"col":0.9}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]="load";const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==="function")P.forEach(glbUnmask)};
+  fetch("assets/glb/"+k+".glb").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn("model "+k+" not loaded",e);fail()})})();

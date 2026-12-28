@@ -116,7 +116,7 @@ body.dhub #heroesScr,body.dhub #trainScr,body.dhub #profScr,body.dhub #modeScr,b
 if(typeof mkDress==='function'&&typeof menuBackdrop==='function'){const _mb=menuBackdrop;menuBackdrop=function(){if(window.MK_OFF)return _mb.apply(this,arguments);try{menuClear3D();S.stage=1;MENU.biome='forest';buildArea(26,14,'start','forest');A.obst=[];
     const warm=new THREE.PointLight(0xffb060,2.0,12,1.6);warm.position.set(.4,3.2,2.6);const cool=new THREE.PointLight(0x7090ff,1.2,12,1.6);cool.position.set(5.5,3,1.6);const rim=new THREE.PointLight(0xffffff,2.4,9,1.6);rim.position.set(2.3,2.6,-2.6);scene.add(warm,cool,rim);MENU.lights=[warm,cool,rim];
     MENU.trio=[];menuSetTrio();MENU.swapT=12;MENU.t=0;camera.position.set(-.6,groundY(0,0)+1.95,6.2);camera.lookAt(.9,groundY(0,0)+1.15,-.2)}catch(e){console.warn('menu camp',e);_mb.apply(this,arguments)}};
-  if(!S.running)try{menuBackdrop()}catch(e){console.warn(e)}}
+  {const q=()=>{if(!S.running)try{menuBackdrop()}catch(e){console.warn(e)}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",q);else q()}}
 {const F=$i('mmFeat');if(F){const im=document.createElement('img');im.id='mmFP';im.alt='';F.insertBefore(im,F.firstChild)}
   if(typeof menuRefreshFeat==='function'){const _r=menuRefreshFeat;menuRefreshFeat=function(){const r=_r.apply(this,arguments);const k=MENU.trio[1],i=$i('mmFP');if(k&&i)i.src=PORTRAITS[k];return r};menuRefreshFeat()}}
 

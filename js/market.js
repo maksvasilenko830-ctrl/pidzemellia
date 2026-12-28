@@ -48,7 +48,7 @@ const mkFace=(B,yaw,pitch,dt)=>{const h=B.head,n=B.neck,k=1-Math.exp(-5*dt);h.us
   return g}}
 /* ---------- the place itself ---------- */
 function mkGlow(x,z,r,col,o){const m=new THREE.Mesh(geo('mkGlow',()=>new THREE.PlaneGeometry(2,2)),new THREE.MeshBasicMaterial({map:MK.gt||(MK.gt=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.35,'rgba(255,255,255,.42)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);if(typeof CACHED!=='undefined')CACHED.add(t);return t})()),color:col,transparent:true,opacity:o,blending:THREE.AdditiveBlending,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,groundY(x,z)+.10,z);m.scale.setScalar(r);m.renderOrder=2;world.add(m);return m}
-function mkDress(kind,w,d){const A0=A,zb=-d/2,zf=d/2,start=kind==='start',mz=zb+1.6;
+function mkDress(kind,w,d){if(window.MBG_BUILD)return;const A0=A,zb=-d/2,zf=d/2,start=kind==='start',mz=zb+1.6;
   /* evening in the camp: the lamps and the fire are the light */
   sun.intensity*=.66;hemi.intensity*=.74;sun.color.lerp(new THREE.Color(1,.80,.58),.45);hemi.color.lerp(new THREE.Color(.62,.70,1),.35);
   /* the paved square: lies on the uneven ground */

@@ -1,4 +1,3 @@
-/* clSeraph: remastered boss model, loaded on demand (see bossglb.js) */
-/* the model itself is assets/glb/clSeraph.glb (binary, a quarter smaller than text) */
-(()=>{const k="clSeraph",cfg=null;const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
-  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();
+/* clSeraph: sculpted model, loaded on demand (needs bossform.js); the model is assets/glb/clSeraph.glb */
+(()=>{const k="clSeraph",cfg={"n":109,"sig":1214442098,"hide":[2,4,5,6,7,8,10,12,13,14,15,16,17,18,19,20,21,22,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,40,41,43,44,45,46,47,48,50,51,53,54,55,56,57,59,60,61,62,63,67,68,69,70,71,72,74,75,76,77,78,79,81,82,83,84,85,86,89,90,91,92,93,94,96,97,98,99,100,101,103,104,105,106,107,108],"z":{"off":[],"col":0.75}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]="load";const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==="function")P.forEach(glbUnmask)};
+  fetch("assets/glb/"+k+".glb").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn("model "+k+" not loaded",e);fail()})})();

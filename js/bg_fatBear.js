@@ -1,4 +1,3 @@
-/* fatBear: remastered boss model, loaded on demand (see bossglb.js) */
-/* the model itself is assets/glb/fatBear.glb (binary, a quarter smaller than text) */
-(()=>{const k="fatBear",cfg=null;const fail=()=>{BGL.loading[k]=0;BGL.err[k]='load';const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==='function')P.forEach(glbUnmask)};
-  fetch('assets/glb/'+k+'.glb').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn('boss model '+k+' not loaded',e);fail()})})();
+/* fatBear: sculpted model, loaded on demand (needs bossform.js); the model is assets/glb/fatBear.glb */
+(()=>{const k="fatBear",cfg={"n":107,"sig":-1776934890,"hide":[2,3,4,5,6,7,9,11,12,13,14,15,16,17,18,19,20,22,23,24,25,26,27,28,29,30,32,35,36,37,38,39,40,41,42,43,44,45,46,47,48,50,51,53,54,56,57,58,59,60,61,62,63,65,66,68,69,71,72,73,74,75,76,77,78,80,81,83,84,86,87,88,89,90,92,93,95,96,98,99,100,101,102,103,105,106],"z":{"off":[31,33],"col":0.9,"colf":1.7}};const fail=()=>{BGL.loading[k]=0;BGL.err[k]="load";const P=BGL.pending[k]||[];BGL.pending[k]=[];if(typeof glbUnmask==="function")P.forEach(glbUnmask)};
+  fetch("assets/glb/"+k+".glb").then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>bglRegister(k,ab,cfg)).catch(e=>{console.warn("model "+k+" not loaded",e);fail()})})();
