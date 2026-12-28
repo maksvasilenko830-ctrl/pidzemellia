@@ -87,7 +87,7 @@ function fpsShow(){if(!FPSM.el){FPSM.el=document.createElement('div');FPSM.el.id
   const r=_rr(sc,cam);FPSM.draw+=performance.now()-t;FPSM.calls+=renderer.info.render.calls;FPSM.n++;renderer.info.autoReset=ar;
   if(t-FPSM.t0>500){const fr=FPSM.fr,avg=fr.reduce((a,b)=>a+b,0)/Math.max(1,fr.length),worst=Math.max(0,...fr),n=Math.max(1,FPSM.n);
     const fps=avg>0?1000/avg:0,col=fps>=55?'#8f8':fps>=35?'#ff8':'#f88';
-    FPSM.el&&(FPSM.el.innerHTML=`<b style="color:${col}">${fps.toFixed(0)} FPS</b>  кадр ${avg.toFixed(1)} мс (худший ${worst.toFixed(0)})\nлогика ${(FPSM.logic/n).toFixed(1)} мс · отрисовка ${(FPSM.draw/n).toFixed(1)} мс\nвызовов ${Math.round(FPSM.calls/n)} · ${GFX_NAMES[G_().preset]} · ${(renderer.getPixelRatio()*100).toFixed(0)}%`);
+    FPSM.el&&(FPSM.el.innerHTML=`<b style="color:${col}">${fps.toFixed(0)} FPS</b>  кадр ${avg.toFixed(1)} мс (худший ${worst.toFixed(0)})\nлогика ${(FPSM.logic/n).toFixed(1)} мс · отрисовка ${(FPSM.draw/n).toFixed(1)} мс\nвызовов ${Math.round(FPSM.calls/n)} · ${GFX_NAMES[G_().preset]} · ${(renderer.getPixelRatio()*100).toFixed(0)}%${typeof hwLine==='function'?'\n'+hwLine():''}`);
     FPSM.fr=[];FPSM.logic=FPSM.draw=FPSM.calls=FPSM.n=0;FPSM.t0=t}
   return r}}
 addEventListener('keydown',e=>{if(e.code==='F2'&&!e.repeat){e.preventDefault();G_().fps=!G_().fps;try{savePrefs()}catch(q){}fpsShow();gfxUI()}});
